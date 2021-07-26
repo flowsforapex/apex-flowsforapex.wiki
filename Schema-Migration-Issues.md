@@ -24,8 +24,8 @@ This pages tracks the schema changes made from v5.0.1 (the first version for whi
 - add table flow_subflow_event_log
 - add table flow_variable_event_log
 - Table flow_subflows
--- Add column sbfl_became_current   TIMESTAMP WITH TIME ZONE 
---- data migration: no need to add / modify data on upgrade
--- Add column sbfl_work_started     TIMESTAMP WITH TIME ZONE
---- data migration: no need to add / modify data on upgrade
-- add table flow_parameters
+* > Add column sbfl_became_current   TIMESTAMP WITH TIME ZONE 
+* > data migration: no need to add / modify data on upgrade
+* > Add column sbfl_work_started     TIMESTAMP WITH TIME ZONE
+* > data migration: no need to add / modify data on upgrade
+* add table flow_parameters
