@@ -28,4 +28,5 @@ This pages tracks the schema changes made from v5.0.1 (the first version for whi
 * > data migration: no need to add / modify data on upgrade
 * > Add column sbfl_work_started     TIMESTAMP WITH TIME ZONE
 * > data migration: no need to add / modify data on upgrade
-* add table flow_parameters
+* add table flow_configuration
+* > add V21.1 Config parameters
