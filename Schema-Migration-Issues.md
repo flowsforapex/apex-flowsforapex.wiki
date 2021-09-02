@@ -29,4 +29,10 @@ This pages tracks the schema changes made from v5.0.1 (the first version for whi
 * > Add column sbfl_work_started     TIMESTAMP WITH TIME ZONE
 * > data migration: no need to add / modify data on upgrade
 * add table flow_configuration
-* > add V21.1 Config parameters
+* > add V21.1 Config parameters 
+* > Should the migration script for each new release add any new config parameters added by the release, but leave old ones unchanged?  That would suggest we organise the scripts adding the parameters in some sort of structure where there is one file for each release, and the new install just runs all of them - to avoid duplication
+* add table flow_messages for error messages
+* > do we have 1 file per language, or do we install all languages into all installations?
+* > thinking that we delete all messages and then reinsert as part of migration
+* > do we need to worry about a customer that dos their own translation & hasn't yet sent us their translations?  would be bad to delete by mistake!
+* > there is a helper script (currently not pushed into dev) that extracts all messages to create a load script - /helpers/generate_message_loading_file.sql
