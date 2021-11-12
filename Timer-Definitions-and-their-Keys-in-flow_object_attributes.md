@@ -18,7 +18,7 @@ There are 6 types of Timer that can be specified.  Not all Timer Types are allow
 
 | obat_objt_id | obat_key | obat_vc_value |
 |---|---|---|
-| nn | timerType | timeDate |
+| nn | timerType | bpmn:timeDate |
 | nn | timerDefinition | 20211120T12:30:00 |
 
 
@@ -39,7 +39,7 @@ There are 6 types of Timer that can be specified.  Not all Timer Types are allow
 
 | obat_objt_id | obat_key | obat_vc_value |
 |---|---|---|
-| nn | timerType | timeDuration |
+| nn | timerType | bpmn:timeDuration |
 | nn | timerDefinition | PT20M |
 
 ## 3. ISO Cycle Timer
@@ -80,7 +80,7 @@ Not currently supported
 
 | obat_objt_id | obat_key | obat_vc_value |
 |---|---|---|
-| nn | timerType | oracleDate |
+| nn | timerType | apex:oracleDate |
 | nn | oracleDate | 11-11-2021 |
 | nn | oracleFormatMask | DD-MM-YYYY |
 
@@ -107,7 +107,7 @@ Not currently supported
 
 | obat_objt_id | obat_key | obat_vc_value |
 |---|---|---|
-| nn | timerType | oracleDuration |
+| nn | timerType | apex:oracleDuration |
 | nn | oracleDuration | 7 00:00:00 |
 
 
@@ -135,7 +135,7 @@ Not currently supported
 
 | obat_objt_id | obat_key | obat_vc_value |
 |---|---|---|
-| nn | timerType | oracleCycle |
+| nn | timerType | apex:oracleCycle |
 | nn | startInterval | 0 01:00:00 |
 | nn | repeatInterval | 2 01:00:00 |
 | nn | maxRepeats | 5 |
