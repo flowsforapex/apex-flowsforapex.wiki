@@ -108,7 +108,7 @@ Not currently supported
 | obat_objt_id | obat_key | obat_vc_value |
 |---|---|---|
 | nn | timerType | oracleDuration |
-| nn | oracleInterval | 7 00:00:00 |
+| nn | oracleDuration | 7 00:00:00 |
 
 
 ## 6. Oracle Cycle Timer
