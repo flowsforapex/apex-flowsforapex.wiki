@@ -101,8 +101,8 @@ Instead of supplying a static value for the Oracle Timer Definition, the user co
 | obat_objt_id | obat_key | obat_vc_value |
 |---|---|---|
 | nn | timerType | apex:oracleDate |
-| nn | oracleDate | 11-11-2021 |
-| nn | oracleFormatMask | DD-MM-YYYY |
+| nn | apex:date | 11-11-2021 |
+| nn | apex:formatMask | DD-MM-YYYY |
 
 
 ## 5. Oracle Duration Timer
@@ -121,8 +121,8 @@ Instead of supplying a static value for each component of the Oracle Duration De
   <bpmn:timerEventDefinition id="TimerEventDefinition_0chwwyk" apex:timerType="oracleDuration">
     <bpmn:extensionElements>
       <apex:oracleDuration>
-        <apex:intervalDS>7 00:00:00</apex:intervalDS>
         <apex:intervalYM>00-03</apex:intervalYM>
+        <apex:intervalDS>7 00:00:00</apex:intervalDS>
       </apex:oracleDuration>
     </bpmn:extensionElements>
   </bpmn:timerEventDefinition>
@@ -136,8 +136,8 @@ Instead of supplying a static value for each component of the Oracle Duration De
 | obat_objt_id | obat_key | obat_vc_value |
 |---|---|---|
 | nn | timerType | apex:oracleDuration |
-| nn | oracleDurationDS | 7 00:00:00 |
-| nn | oracleDurationYM | 00-03 |
+| nn | apex:intervalYM | 00-03 |
+| nn | apex:intervalDS | 7 00:00:00 |
 
 
 ## 6. Oracle Cycle Timer
@@ -175,6 +175,6 @@ Instead of supplying a static value for each component of the Oracle Cycle Defin
 | obat_objt_id | obat_key | obat_vc_value |
 |---|---|---|
 | nn | timerType | apex:oracleCycle |
-| nn | startIntervalDS | 000 01:00:00 |
-| nn | repeatIntervalDS | 002 01:00:00 |
-| nn | maxRuns | 5 |
+| nn | apex:startIntervalDS | 000 01:00:00 |
+| nn | apex:repeatIntervalDS | 002 01:00:00 |
+| nn | apex:maxRuns | 5 |
