@@ -4,6 +4,10 @@ There are 6 types of Timer that can be specified.  Not all Timer Types are allow
 
 ## 1. ISO Date Timer
 
+The ISO Timer specifies a full Date and Time in ISO 8601 format, i.e., what would be an Oracle Data format mask of `YYYYMMDD'T'HH24:MI:SS`.
+
+An alternative signature supported by the Flows for APEX engine is just to specify the time portion of the date specifier.  For example, "T13:10:00".  In this case, the timer will be scheduled. for the next future time that this time can occur.  For this example, if the current time is earlier than 13:10:00 it will be scheduled for today at 13:10:00; if not, it will be scheduled for 13:10:00 tomorrow.
+
 Instead of supplying a static value for the Timer Definition, the user could specify a Flows for APEX Process Variable as a substitution parameter.  The Process Variable name is prefixed with '&F4A$' and post fixed with a period '.'.  The Process Variable can be of type 'date' or of type 'varchar2'.  A 'varchar2' variable must contain an ISO 8601 Date/Time specification.
 
 ### XML Format
