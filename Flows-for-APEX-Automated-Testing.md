@@ -21,5 +21,28 @@ If you are interested to contribute, please contact Niels, Richard, or Louis.
 ### Overall Test Plan
 ### Structure of Tests
 ### How to Write Tests for FLOWS for APEX
+
+As we learn more about how we can use utPLSQL to test the process engine, here are a few thoughts on good practice and how to write test suites for the Flows for APEX engine in utPLSQL.
+
+#### Test Suite Structure
+
+* Create a Test Suite for a group of several related features, e.g., Call activities Basics, Variable Expressions.
+* Start by creating a model or group of models that set up your test
+* Start your test suite with a `--%beforeall` section and a `set_up_suite` procedure that identifies the diagrams to be used, creates the process, checks that any sub flows required have been created, and tests for pre-test process variables.
+* end your test with a `--%afterall` section that calls a `tear_down_test` procedure that deletes any instances that you have created during the test.
+* In general, you will need to turn off utPLSQL's transaction management by including a `--%rollaback(manual)` statement.  Flows for APEX does its own transaction control tied to process step boundaries (i.e., we commit an the end of each successful process step, and rollback any partially completed steps).  utPLSQL normally expects to do some tests & then rollback the test data, but that won't work for us.  Instead, turn rollback to manual, and clean api your test process instances at the end of each test suite, or as appropriate.
+
+#### Test Helper Functions
+
+* I've started building a package `test_helper` that provides shortcuts for doing frequent tasks in your tests.  These include tings like:
+  * stepping forward on a sub flow (getting the step key and then doing a complete_step)
+  * getting the diagram id
+  * testing if a step is marked as having completed (by checking in flow_subflow_log), in a top level or called diagram
+* feel free to add to these as you see fit.
+
+#### Modeling Tricks
+
+
+
 ### Test Environment
 ### FAQ
