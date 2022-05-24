@@ -32,6 +32,16 @@ As we learn more about how we can use utPLSQL to test the process engine, here a
 * end your test with a `--%afterall` section that calls a `tear_down_test` procedure that deletes any instances that you have created during the test.
 * In general, you will need to turn off utPLSQL's transaction management by including a `--%rollaback(manual)` statement.  Flows for APEX does its own transaction control tied to process step boundaries (i.e., we commit an the end of each successful process step, and rollback any partially completed steps).  utPLSQL normally expects to do some tests & then rollback the test data, but that won't work for us.  Instead, turn rollback to manual, and clean api your test process instances at the end of each test suite, or as appropriate.
 
+#### Creating Good Models for Testing and Debugging
+
+* Please name all of the objects in the diagram, with a meaningful name.  
+* If you are naming a series of tasks on one level, try calling them A, B, C.  If B is a SubProcess, create its objects as BStart, B1, B2, B3, Bend.  If B2 is a nested subProcess, keep building on the naming structure with B2Start, B2A, B2B, B2C, B2End.   Then it's easier to debug any problems.  Or some other logical breakdown...
+* Object names can contain spaces.
+* Give the Object a BPMN ID that matches the name. BPMN names normally start with 'Gateway_xxx', 'Activity_yyy', 'Event_zzz'.
+* Name Processes, Participations, and Lanes if you have them.
+* Unless you are specifically testing sequenceFlows, generally you can leave them with their Modeler-generated BPMN IDs and with no names, except when they follow an Inclusive or Exclusive or Event-Based Gateway that you might want to direct or test.
+* Unless you are testing error handling on 'bad models', it's generally good practice to Lint the model before you save it to ensure it has no Errors.  Some warnings can be OK - such as having multiple sequenceFlows going into a task without using a merging exclusive gateway.  But models with errors will normally not run.  (Do try some with errors to make sure we handle them correctly if you are testing errors!).
+
 #### Test Helper Functions
 
 * I've started building a package `test_helper` that provides shortcuts for doing frequent tasks in your tests.  These include tings like:
