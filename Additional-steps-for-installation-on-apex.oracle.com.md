@@ -27,6 +27,19 @@ end;
 ```
 - Evaluation Point: Once per page View
 
+## P7_TUTORIALS_LOCKDOWN
+Create an authorization scheme with the following properties
+- name: P7_TUTORIALS_LOCKDOWN
+- Scheme Type: PL/SQL Function Returning Boolean
+- PL/SQL Function Body:
+```sql
+return ( :p7_dgrm_id > 0 or :p7_dgrm_id is null );
+```
+- Evaluation Point: Once per page View
+
+# Application Processes
+Update the AJAX_HANDLER process Authorization Scheme to "-No Authorization Required-"
+
 * remove the mail send 
 * Restrict the models operation access by using specific IDs
 * Restrict the instances access by using specific IDs
