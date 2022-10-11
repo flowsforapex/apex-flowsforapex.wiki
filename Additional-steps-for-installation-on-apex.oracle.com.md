@@ -40,10 +40,21 @@ return ( :p7_dgrm_id > 0 or :p7_dgrm_id is null );
 # Application Processes
 Update the AJAX_HANDLER process Authorization Scheme to "-No Authorization Required-"
 
-* remove the mail send 
-* Restrict the models operation access by using specific IDs
-* Restrict the instances access by using specific IDs
-* Restrict PL/SQL execution to only preinstalled diagrams (Package flow_plsql_runner_pkg)
+# Application Computations
+Update the execution point of APP_NAME_TITLE to "On New Instance (new session)"
+
+# Page 2
+Apply the authorization scheme P2_TUTORIAL_LOCKDOWN to the "Add new version" process 
+
+# Page 7
+
+- Apply the authorization scheme P7_TUTORIAL_LOCKDOWN to the following buttons: ARCHIVE, MODIFY_DIAGRAM, SAVE, CREATE, ACTION_MENU, DEPRECATE, NEW_VERSION and RELEASE
+- Add a read only condition to the whole page:
+   - Type: Expression
+   - Language: PL/SQL
+   - PL/SQL Expression: not apex_authorization.is_authorized( p_authorization_name => 'P7_TUTORIALS_LOCKDOWN' )
+
+# Restrict PL/SQL execution to only preinstalled diagrams (Package flow_plsql_runner_pkg)
   ```sql
   procedure execute_plsql
   (
@@ -78,3 +89,4 @@ Update the AJAX_HANDLER process Authorization Scheme to "-No Authorization Requi
     end if;
   end execute_plsql;
 ```
+* remove the mail send 
