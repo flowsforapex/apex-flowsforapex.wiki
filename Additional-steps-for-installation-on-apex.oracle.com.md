@@ -1,4 +1,32 @@
-* remove the PL/SQL runner to not allow execution of PL/SQL scripts
+# Authentication
+* update the authentication scheme type to "No Authentication"
+* set username to APEX_PUBLIC_USER
+
+![image](https://user-images.githubusercontent.com/42840524/195037588-7d0477bc-e1fe-49dc-90c4-0e97e45d75fd.png)
+
+# Authorization schemes
+## P2_TUTORIALS_LOCKDOWN
+Create an authorization scheme with the following properties
+- name: P2_TUTORIALS_LOCKDOWN
+- Scheme Type: PL/SQL Function Returning Boolean
+- PL/SQL Function Body:
+```sql
+declare
+  l_auth boolean := true;
+  l_ids apex_t_varchar2 := apex_string.split(:p2_dgrm_id, ':');
+begin
+  for i in 1..l_ids.count()
+  loop
+    if (l_ids(i) < 0) then
+      l_auth := false;
+      exit;
+    end if;
+  end loop;
+  return l_auth;
+end;
+```
+- Evaluation Point: Once per page View
+
 * remove the mail send 
 * Restrict the models operation access by using specific IDs
 * Restrict the instances access by using specific IDs
