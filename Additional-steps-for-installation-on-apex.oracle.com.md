@@ -89,4 +89,118 @@ Apply the authorization scheme P2_TUTORIAL_LOCKDOWN to the "Add new version" pro
     end if;
   end execute_plsql;
 ```
+# Delete the instances (demo app)
+Run this command: `delete from flow_processes;`
+
+# Lock the models
+Run the following script
+```sql
+declare
+  l_new_id flow_diagrams.dgrm_id%type;
+begin
+
+  for rec in ( 
+      select dgrm_id 
+      from flow_diagrams 
+      where (
+          dgrm_category = 'Tutorials' 
+          or dgrm_name in ('Expense Claims', 'Bank Transaction')
+      )
+      and dgrm_id > 0
+      for update 
+  ) loop
+    l_new_id := rec.dgrm_id * -1;
+    delete
+      from flow_connections
+     where conn_dgrm_id = rec.dgrm_id
+    ;
+    
+    delete
+      from flow_objects
+     where objt_dgrm_id = rec.dgrm_id
+    ;
+    
+    update flow_diagrams
+       set dgrm_id = l_new_id
+         , dgrm_status = 'released'
+     where dgrm_id = rec.dgrm_id
+    ;
+    
+    flow_bpmn_parser_pkg.parse
+    (
+      pi_dgrm_id => l_new_id
+    );
+  end loop;
+  commit;
+
+end;
+/
+```
+
+# Re-create the instances
+```sql
+declare
+
+  l_expe_id        expe_expenses.expe_id%type;
+  l_prcs_id        number;
+  l_sbfl_id        number;
+  l_sbfl_step_key  varchar2(20 char);
+  l_counter        integer;
+  l_amount         number;
+
+begin
+  for l_counter in 1 .. 10
+  loop
+    l_amount:= trunc(dbms_random.value(10,200));
+    
+    insert into expe_expenses
+    ( expe_invoice_dd
+    , expe_amount
+    , expe_purpose
+    , expe_justification
+    , expe_status
+    ) 
+    values
+    ( sysdate
+    , l_amount
+    , case round(dbms_random.value(1,4)) 
+      when 1 then 'gasoline' 
+      when 2 then 'park ticket' 
+      when 3 then 'hotel' 
+      when 4 then 'lunch' 
+      end
+    , 'Company ABC'
+    , 'submitted'
+    )
+    returning expe_id into l_expe_id
+    ;
+
+    l_prcs_id:=
+      flow_api_pkg.flow_create
+      ( pi_dgrm_name => 'Expense Claims'
+      , pi_prcs_name => 'Expense Claim ' || l_counter
+      );
+
+    flow_api_pkg.flow_start
+    ( p_process_id => l_prcs_id
+    );
+
+    flow_process_vars.set_var
+    ( pi_prcs_id   => l_prcs_id
+    , pi_var_name  => 'BUSINESS_REF'
+    , pi_vc2_value => l_expe_id 
+    );
+    
+    flow_process_vars.set_var
+    ( pi_prcs_id   => l_prcs_id
+    , pi_var_name  => 'APPLICATION_ID'
+    , pi_vc2_value => apex_application.g_flow_id
+    );
+    
+
+  end loop;
+end;
+/
+```
+
 * remove the mail send 
