@@ -10,7 +10,37 @@ In the first instance, please contact Niels de Bruijn (MT), Louis Moreaux (Insum
 
 #### Detailed Process for Adding a Language
 
-tba
+The translation process requires to translate:
+- the Engine App (XLIFF standard APEX)
+- the BPMN modeler (JSON file)
+- the F4A engine messages (table flow_messages)
+
+##### Adding a new language to the Engine App
+- Under Shared Components \ Translate Application, Define the new language
+- Seed 
+- Export XLIFF
+- In the translation tool, create the new language in the LOV
+
+![image](https://user-images.githubusercontent.com/42840524/232911350-056b8c60-99d0-45c5-b539-5e4e9525e15b.png)
+- If necessary create the new F4A version
+
+![image](https://user-images.githubusercontent.com/42840524/232911587-2b101e42-8c86-498e-94b5-9ca6c80beaa1.png)
+- In the app click on the Files button
+
+![image](https://user-images.githubusercontent.com/42840524/232911701-1c40c983-c2c4-4028-9fde-12545a1841b3.png)
+- In the file page, click Create
+
+![image](https://user-images.githubusercontent.com/42840524/232911819-bc38b7f7-414c-4d42-9a56-fc8a732d12c8.png)
+- Fill in the form
+
+![image](https://user-images.githubusercontent.com/42840524/232911961-878d9f28-75b8-46ba-9539-aca465a793b8.png)
+
+- In the home page, you should now see the new card
+
+![image](https://user-images.githubusercontent.com/42840524/232912252-c401fe50-787a-4afc-8c4d-e180f9cc5c4f.png)
+
+- Click on the card and start translation or export to xlsx
+
 
 ### Translation Style Guide
 
