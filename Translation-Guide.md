@@ -41,6 +41,30 @@ The translation process requires to translate:
 
 - Click on the card and start translation or export to xlsx
 
+### Exporting the engine messages
+To get the JSON for others languages, connect to a database where the latest english messages have been installed and run the following query
+
+```sql
+select 
+   json_object(
+      key 'lang' value :lang,
+      key 'messages' value
+   json_arrayagg(
+      json_object(
+         key 'text_key' value enm.fmsg_message_key,
+         key 'source' value enm.fmsg_message_content,
+         key 'target' value coalesce(ent.fmsg_message_content, enm.fmsg_message_content)
+      pretty)
+   returning clob pretty)
+   returning clob pretty)
+from flow_messages enm
+left join flow_messages ent
+  on ent.fmsg_message_key = enm.fmsg_message_key
+  and ent.fmsg_lang = :lang
+where enm.fmsg_lang = 'en';
+
+```
+
 
 ### Translation Style Guide
 
