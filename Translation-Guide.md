@@ -65,6 +65,21 @@ where enm.fmsg_lang = 'en';
 
 ```
 
+### Update translatable and need_translation for new languages
+```sql
+update translation tr
+   set tr.translatable = 0,
+       tr.need_translation = 0
+where tr.flow_version = :flow_version
+and tr.translatable = 1
+and tr.text_key in (
+   select ref.text_key
+   from translation ref
+   where ref.lang = :base_lang
+   and ref.flow_version = :flow_version
+   and ref.translatable = 0
+);
+```
 
 ### Translation Style Guide
 
