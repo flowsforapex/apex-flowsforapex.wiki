@@ -204,3 +204,39 @@ end;
 ```
 
 * remove the mail send 
+
+# Update the JS file
+
+Add this code to disable new version for locked diagrams in row action menu
+```
+$( "#row_actions_menu" ).on( "menubeforeopen", function ( event, ui ) {
+        var menuItems = ui.menu.items;
+        var rowBtn = apex.jQuery( "#parsed_drgm td button.is-active" );
+        var dgrmId = rowBtn.data( "dgrm" );
+        var menuItems = ui.menu.items;
+        
+        menuItems = menuItems.map( function ( item ) {
+          if ( item.action === "new-flow-version" ) {
+            item.disabled = (dgrmId > 1) ? false : true;
+          }
+          return item;
+        } );
+        
+    });
+```
+
+Add this code to disable new version for locked diagrams in header row action
+```
+var dgrmId = this.value;
+if (dgrmId < 1) {
+  menuItems = menuItems.map( function ( item ) {
+  if (
+     item.action === "bulk-new-flow-version"
+  ) {
+     item.disabled = true;
+  }
+  return item;
+  } );
+  return false;
+}
+```
