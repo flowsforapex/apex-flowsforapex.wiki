@@ -6,7 +6,7 @@ Required proofing effort is somewhere between 1-3 person days for a major langua
 
 If you contribute translation / proofing to a language, we would like you to also contribute to providing the updates for future releases, or finding someone in your local community who can do so for us.
 
-In the first instance, please contact Niels de Bruijn (MT), Louis Moreaux (Insum) or Richard Allen (Oracle).
+In the first instance, please contact Niels de Bruijn (MT), Louis Moreaux (Insum) or Richard Allen (Flowquest).
 
 #### Detailed Process for Adding a Language
 
